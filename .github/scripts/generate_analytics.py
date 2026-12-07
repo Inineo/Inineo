@@ -1,4 +1,5 @@
 import json
+import math
 import os
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -21,6 +22,7 @@ query($login: String!) {
       totalCount
       nodes {
         stargazerCount
+        primaryLanguage { name color }
         languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
           edges {
             size
@@ -31,6 +33,7 @@ query($login: String!) {
           target {
             ... on Commit {
               history(first: 30) {
+                totalCount
                 nodes {
                   committedDate
                 }
@@ -75,6 +78,50 @@ def fetch_stats():
     return payload["data"]["user"]
 
 
+def donut_svg(cx, cy, r_outer, r_inner, items):
+    total = sum(v for _, v, _ in items) or 1
+    paths = []
+    angle = -math.pi / 2
+    for _, val, color in items:
+        frac = val / total
+        if frac <= 0:
+            continue
+        if frac >= 0.999:
+            paths.append(
+                f'<circle cx="{cx}" cy="{cy}" r="{(r_outer + r_inner) / 2}" '
+                f'fill="none" stroke="{escape(color)}" stroke-width="{r_outer - r_inner}"/>'
+            )
+            break
+        end_angle = angle + frac * 2 * math.pi
+        large = 1 if frac > 0.5 else 0
+        x1, y1 = cx + r_outer * math.cos(angle), cy + r_outer * math.sin(angle)
+        x2, y2 = cx + r_outer * math.cos(end_angle), cy + r_outer * math.sin(end_angle)
+        x3, y3 = cx + r_inner * math.cos(end_angle), cy + r_inner * math.sin(end_angle)
+        x4, y4 = cx + r_inner * math.cos(angle), cy + r_inner * math.sin(angle)
+        d = (
+            f"M {x1:.2f},{y1:.2f} "
+            f"A {r_outer},{r_outer} 0 {large},1 {x2:.2f},{y2:.2f} "
+            f"L {x3:.2f},{y3:.2f} "
+            f"A {r_inner},{r_inner} 0 {large},0 {x4:.2f},{y4:.2f} Z"
+        )
+        paths.append(f'<path d="{d}" fill="{escape(color)}"/>')
+        angle = end_angle
+    return "".join(paths)
+
+
+def lang_legend_svg(x0, y0, items):
+    total = sum(v for _, v, _ in items) or 1
+    out = []
+    for i, (name, val, color) in enumerate(items):
+        y = y0 + i * 22
+        pct = val / total * 100
+        out.append(
+            f'<rect x="{x0}" y="{y - 9}" width="10" height="10" rx="2" fill="{escape(color)}"/>'
+            f'<text x="{x0 + 16}" y="{y}" class="label">{escape(name)} <tspan class="muted">{pct:.1f}%</tspan></text>'
+        )
+    return "".join(out)
+
+
 def build_svg(user):
     repos = user["repositories"]["nodes"]
     total_repos = user["repositories"]["totalCount"]
@@ -89,10 +136,10 @@ def build_svg(user):
     total_prs = contrib["totalPullRequestContributions"]
     total_issues = contrib["totalIssueContributions"]
 
-    # Weekly contribution counts for area chart
+    # Panel 1: Contribution area chart
     weekly = [sum(d["contributionCount"] for d in w["contributionDays"]) for w in cal["weeks"]]
     max_w = max(weekly) or 1
-    cx0, cy0, cw, ch = 430, 62, 338, 64
+    cx0, cy0, cw, ch = 360, 46, 412, 92
     pts = []
     for i, val in enumerate(weekly):
         x = cx0 + (cw * i / max(len(weekly) - 1, 1))
@@ -101,7 +148,7 @@ def build_svg(user):
     line_d = "M " + " L ".join(f"{x},{y}" for x, y in pts)
     area_d = f"{line_d} L {pts[-1][0]},{cy0 + ch} L {pts[0][0]},{cy0 + ch} Z"
 
-    # Commits by hour (UTC+7) from top 15 recently pushed repos
+    # Panel 3: Commits by hour (UTC+7)
     tz7 = timezone(timedelta(hours=7))
     hours = [0] * 24
     for r in repos[:15]:
@@ -111,7 +158,7 @@ def build_svg(user):
                 dt = datetime.fromisoformat(node["committedDate"].replace("Z", "+00:00")).astimezone(tz7)
                 hours[dt.hour] += 1
     max_h = max(hours) or 1
-    hx0, hy0, hw, hh = 430, 294, 338, 52
+    hx0, hy0, hw, hh = 432, 232, 342, 86
     bar_w_hr = hw / 24
     hour_bars = []
     for h_idx, cnt in enumerate(hours):
@@ -119,92 +166,98 @@ def build_svg(user):
         bx = round(hx0 + h_idx * bar_w_hr + 1.5, 1)
         by = round(hy0 + hh - bh, 1)
         hour_bars.append(f'<rect x="{bx}" y="{by}" width="{round(bar_w_hr - 3, 1)}" height="{max(bh, 1)}" rx="1.5" fill="#58a6ff" opacity="0.85"/>')
+    hour_labels = "".join(
+        f'<text x="{round(hx0 + h * bar_w_hr + bar_w_hr / 2, 1)}" y="{hy0 + hh + 16}" text-anchor="middle" class="muted">{h}</text>'
+        for h in (0, 6, 12, 18, 23)
+    )
 
-    # Top languages
-    lang_totals = {}
+    # Panel 4: Top Languages by Repo (byte size)
+    repo_langs = {}
+    commit_langs = {}
     for r in repos:
         for edge in r["languages"]["edges"]:
             name = edge["node"]["name"]
             color = edge["node"]["color"] or "#58a6ff"
             size = edge["size"]
-            if name not in lang_totals:
-                lang_totals[name] = [0, color]
-            lang_totals[name][0] += size
-    top_langs = sorted(lang_totals.items(), key=lambda x: x[1][0], reverse=True)[:5]
-    total_bytes = sum(v[0] for _, v in top_langs) or 1
+            if name not in repo_langs:
+                repo_langs[name] = [0, color]
+            repo_langs[name][0] += size
 
-    lx0, ly0, lw, lh = 430, 178, 338, 10
-    lang_bars = []
-    cur_x = lx0
-    for i, (_, (size, color)) in enumerate(top_langs):
-        w = (lw - (cur_x - lx0)) if i == len(top_langs) - 1 else round(lw * (size / total_bytes), 2)
-        lang_bars.append(f'<rect x="{cur_x}" y="{ly0}" width="{max(w, 0)}" height="{lh}" fill="{escape(color)}"/>')
-        cur_x += w
+        pl = r.get("primaryLanguage")
+        ref = r.get("defaultBranchRef")
+        c_cnt = ref["target"]["history"]["totalCount"] if (ref and ref.get("target") and ref["target"].get("history")) else 0
+        if pl and c_cnt > 0:
+            pname = pl["name"]
+            pcolor = pl["color"] or "#58a6ff"
+            if pname not in commit_langs:
+                commit_langs[pname] = [0, pcolor]
+            commit_langs[pname][0] += c_cnt
 
-    lang_legend = []
-    for idx, (name, (size, color)) in enumerate(top_langs):
-        pct = size / total_bytes * 100
-        col = idx % 2
-        row = idx // 2
-        lx = 430 + col * 172
-        ly = 208 + row * 22
-        lang_legend.append(
-            f'<circle cx="{lx + 4}" cy="{ly - 4}" r="4" fill="{escape(color)}"/>'
-            f'<text x="{lx + 14}" y="{ly}" class="label">{escape(name)} <tspan class="muted">{pct:.1f}%</tspan></text>'
-        )
+    top_repo_langs = [(k, v[0], v[1]) for k, v in sorted(repo_langs.items(), key=lambda x: x[1][0], reverse=True)[:5]]
+    top_commit_langs = [(k, v[0], v[1]) for k, v in sorted(commit_langs.items(), key=lambda x: x[1][0], reverse=True)[:5]]
 
-    stats = [
-        ("Contributions", f"{total_contrib:,}"),
+    stats_rows = [
         ("Total Stars", f"{total_stars:,}"),
         ("Commits", f"{total_commits:,}"),
-        ("Pull Requests", f"{total_prs:,}"),
-        ("Issues", f"{total_issues:,}"),
-        ("Public Repos", f"{total_repos:,}"),
-        ("Contributed To", f"{contributed_to:,}"),
-        ("Joined GitHub", joined_year),
+        ("Total PRs", f"{total_prs:,}"),
+        ("Total Issues", f"{total_issues:,}"),
+        ("Contributed to", f"{contributed_to:,}"),
     ]
-    stat_items = []
-    for idx, (label, val) in enumerate(stats):
-        col = idx % 2
-        row = idx // 2
-        sx = 32 + col * 185
-        sy = 168 + row * 48
-        stat_items.append(
-            f'<text x="{sx}" y="{sy}" class="muted">{escape(label)}</text>'
-            f'<text x="{sx}" y="{sy + 18}" class="value">{escape(val)}</text>'
-        )
+    stats_svg = "".join(
+        f'<text x="24" y="{236 + i * 24}" class="label">{escape(k)}</text>'
+        f'<text x="210" y="{236 + i * 24}" text-anchor="end" class="value">{escape(v)}</text>'
+        for i, (k, v) in enumerate(stats_rows)
+    )
 
     display_name = escape(user.get("name") or user["login"])
-    return f"""<svg width="800" height="370" viewBox="0 0 800 370" fill="none" xmlns="http://www.w3.org/2000/svg">
+    return f"""<svg width="800" height="540" viewBox="0 0 800 540" fill="none" xmlns="http://www.w3.org/2000/svg">
   <style>
     text {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }}
     .title {{ font-size: 16px; font-weight: 600; fill: #58a6ff; }}
-    .subtitle {{ font-size: 13px; font-weight: 600; fill: #c9d1d9; }}
+    .panel-title {{ font-size: 15px; font-weight: 600; fill: #58a6ff; }}
     .label {{ font-size: 12px; fill: #c9d1d9; }}
     .muted {{ font-size: 11px; fill: #8b949e; }}
-    .value {{ font-size: 15px; font-weight: 600; fill: #ffffff; }}
+    .value {{ font-size: 13px; font-weight: 600; fill: #ffffff; }}
   </style>
   <defs>
     <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#58a6ff" stop-opacity="0.35"/>
+      <stop offset="0%" stop-color="#58a6ff" stop-opacity="0.38"/>
       <stop offset="100%" stop-color="#58a6ff" stop-opacity="0.02"/>
     </linearGradient>
-    <clipPath id="barClip"><rect x="{lx0}" y="{ly0}" width="{lw}" height="{lh}" rx="5"/></clipPath>
   </defs>
-  <rect x="0.5" y="0.5" width="799" height="369" rx="10" fill="#0d1117" stroke="#30363d"/>
-  <text x="32" y="38" class="title">{display_name} (@{escape(user["login"])})</text>
-  <text x="32" y="58" class="muted">GitHub Activity &amp; Repository Overview</text>
-  <text x="430" y="38" class="subtitle">Contributions (Last Year)</text>
+
+  <!-- Panel 1: Profile & Contributions -->
+  <rect x="0.5" y="0.5" width="799" height="164" rx="10" fill="#0d1117" stroke="#30363d"/>
+  <text x="24" y="34" class="title">{display_name} (@{escape(user["login"])})</text>
+  <text x="24" y="66" class="label">{total_contrib:,} Contributions in last year</text>
+  <text x="24" y="92" class="label">{total_repos:,} Public Repos</text>
+  <text x="24" y="118" class="label">Joined GitHub in {joined_year}</text>
+  <text x="772" y="32" text-anchor="end" class="muted">contributions in the last year</text>
   <path d="{area_d}" fill="url(#areaGrad)"/>
   <path d="{line_d}" stroke="#58a6ff" stroke-width="2" fill="none"/>
-  <line x1="32" y1="140" x2="768" y2="140" stroke="#21262d" stroke-width="1"/>
-  {"".join(stat_items)}
-  <line x1="400" y1="154" x2="400" y2="348" stroke="#21262d" stroke-width="1"/>
-  <text x="430" y="166" class="subtitle">Top Languages</text>
-  <g clip-path="url(#barClip)">{"".join(lang_bars)}</g>
-  {"".join(lang_legend)}
-  <text x="430" y="284" class="subtitle">Commits by Hour (UTC+7)</text>
+
+  <!-- Panel 2: Stats -->
+  <rect x="0.5" y="177.5" width="393" height="174" rx="10" fill="#0d1117" stroke="#30363d"/>
+  <text x="24" y="208" class="panel-title">Stats</text>
+  {stats_svg}
+
+  <!-- Panel 3: Commits (UTC+7) -->
+  <rect x="406.5" y="177.5" width="393" height="174" rx="10" fill="#0d1117" stroke="#30363d"/>
+  <text x="432" y="208" class="panel-title">Commits (UTC +7.00)</text>
   {"".join(hour_bars)}
+  {hour_labels}
+
+  <!-- Panel 4: Top Languages by Repo -->
+  <rect x="0.5" y="364.5" width="393" height="174" rx="10" fill="#0d1117" stroke="#30363d"/>
+  <text x="24" y="395" class="panel-title">Top Languages by Repo</text>
+  {lang_legend_svg(24, 424, top_repo_langs)}
+  {donut_svg(300, 464, 52, 28, top_repo_langs)}
+
+  <!-- Panel 5: Top Languages by Commit -->
+  <rect x="406.5" y="364.5" width="393" height="174" rx="10" fill="#0d1117" stroke="#30363d"/>
+  <text x="432" y="395" class="panel-title">Top Languages by Commit</text>
+  {lang_legend_svg(432, 424, top_commit_langs)}
+  {donut_svg(706, 464, 52, 28, top_commit_langs)}
 </svg>
 """
 
