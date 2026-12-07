@@ -97,7 +97,11 @@
 <div align="center">
   <img src="https://streak-stats.demolab.com/?user=Inineo&background=0d1117&border=30363d&ring=58a6ff&fire=58a6ff&currStreakLabel=58a6ff&sideLabels=c9d1d9&currStreakNum=ffffff&sideNums=ffffff&dates=8b949e" alt="GitHub Streak" />
   <br />
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=Inineo&bg_color=0d1117&color=c9d1d9&line=58a6ff&point=ffffff&area=true&area_color=1f6feb&border_color=30363d" width="100%" alt="GitHub Activity Graph" />
+  <picture data-importer="pacman">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Inineo/Inineo/pacman-output/breakout-contribution-graph-dark.svg?game=breakout">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Inineo/Inineo/pacman-output/breakout-contribution-graph.svg?game=breakout">
+    <img alt="pacman contribution graph" src="https://raw.githubusercontent.com/Inineo/Inineo/pacman-output/breakout-contribution-graph.svg?game=breakout">
+  </picture>
 </div>
 
 ---
