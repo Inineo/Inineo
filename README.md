@@ -4,6 +4,11 @@
 
 <h1 data-importer="text" align="center">Hey 👋What's Up?</h1>
 
+<div align="center">
+  <p>I'm a Full-Stack Developer, AI Engineer, and System Analyst passionate about building innovative digital solutions. I enjoy developing modern web applications, integrating AI technologies, and designing efficient system architectures.</p>
+  <p>I’m interested in exploring emerging technologies, building intelligent applications, and transforming complex ideas into practical, scalable solutions. Always learning, experimenting, and evolving through hands-on projects and continuous exploration.</p>
+</div>
+
 ###
 
 <div data-importer="techs" align="center">
@@ -21,6 +26,8 @@
 </div>
 
 ###
+
+<h3 align="center">Connect with Me</h3>
 
 <div data-importer="socials" align="center">
   <a href="https://www.linkedin.com/public-profile/settings/?trk=d_flagship3_profile_self_view_public_profile&lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base%3B9Vu1%2BEULTOu1m8TsxuNJ9Q%3D%3D" target="_blank">
