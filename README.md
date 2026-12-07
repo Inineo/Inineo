@@ -5,7 +5,9 @@
 <h1 data-importer="text" align="center">Hey 👋 What's Up?</h1>
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=18&pause=1000&color=58A6FF&center=true&vCenter=true&width=500&lines=Full-Stack+Developer;AI+Engineer;System+Analyst" alt="Typing SVG" />
+  <img src="https://img.shields.io/badge/Full--Stack_Developer-161B22?style=for-the-badge&logoColor=58A6FF" alt="Full-Stack Developer" />
+  <img src="https://img.shields.io/badge/AI_Engineer-161B22?style=for-the-badge&logoColor=58A6FF" alt="AI Engineer" />
+  <img src="https://img.shields.io/badge/System_Analyst-161B22?style=for-the-badge&logoColor=58A6FF" alt="System Analyst" />
 </p>
 
 <div align="center">
