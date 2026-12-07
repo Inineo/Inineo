@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./assets/background.webp" width="320" alt="profile banner" />
+</p>
+
 <h1 data-importer="text" align="center">Hey 👋What's Up?</h1>
 
 ###
