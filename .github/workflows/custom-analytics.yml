@@ -1,6 +1,10 @@
 name: Custom Analytics SVG
 
 on:
+  push:
+    paths:
+      - ".github/scripts/generate_analytics.py"
+      - ".github/workflows/custom-analytics.yml"
   schedule:
     - cron: "0 0 * * *"
   workflow_dispatch: {}
