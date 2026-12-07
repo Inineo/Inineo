@@ -218,6 +218,12 @@ def build_svg(user):
     .label {{ font-size: 12px; fill: #c9d1d9; }}
     .muted {{ font-size: 11px; fill: #8b949e; }}
     .value {{ font-size: 13px; font-weight: 600; fill: #ffffff; }}
+    @keyframes fadeIn {{ from {{ opacity: 0; }} to {{ opacity: 1; }} }}
+    @keyframes riseUp {{ from {{ transform: scaleY(0); opacity: 0.2; }} to {{ transform: scaleY(1); opacity: 1; }} }}
+    @keyframes spinIn {{ from {{ transform: rotate(-120deg) scale(0.85); opacity: 0; }} to {{ transform: rotate(0deg) scale(1); opacity: 1; }} }}
+    .fade-in {{ animation: fadeIn 0.7s ease-out both; }}
+    .rise {{ transform-box: fill-box; transform-origin: bottom; animation: riseUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }}
+    .spin-in {{ transform-box: fill-box; transform-origin: center; animation: spinIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }}
   </style>
   <defs>
     <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
@@ -233,31 +239,33 @@ def build_svg(user):
   <text x="24" y="92" class="label">{total_repos:,} Public Repos</text>
   <text x="24" y="118" class="label">Joined GitHub in {joined_year}</text>
   <text x="772" y="32" text-anchor="end" class="muted">contributions in the last year</text>
-  <path d="{area_d}" fill="url(#areaGrad)"/>
-  <path d="{line_d}" stroke="#58a6ff" stroke-width="2" fill="none"/>
+  <g class="rise">
+    <path d="{area_d}" fill="url(#areaGrad)"/>
+    <path d="{line_d}" stroke="#58a6ff" stroke-width="2" fill="none"/>
+  </g>
 
   <!-- Panel 2: Stats -->
   <rect x="0.5" y="177.5" width="393" height="174" rx="10" fill="#0d1117" stroke="#30363d"/>
   <text x="24" y="208" class="panel-title">Stats</text>
-  {stats_svg}
+  <g class="fade-in">{stats_svg}</g>
 
   <!-- Panel 3: Commits (UTC+7) -->
   <rect x="406.5" y="177.5" width="393" height="174" rx="10" fill="#0d1117" stroke="#30363d"/>
   <text x="432" y="208" class="panel-title">Commits (UTC +7.00)</text>
-  {"".join(hour_bars)}
+  <g class="rise">{"".join(hour_bars)}</g>
   {hour_labels}
 
   <!-- Panel 4: Top Languages by Repo -->
   <rect x="0.5" y="364.5" width="393" height="174" rx="10" fill="#0d1117" stroke="#30363d"/>
   <text x="24" y="395" class="panel-title">Top Languages by Repo</text>
-  {lang_legend_svg(24, 424, top_repo_langs)}
-  {donut_svg(300, 464, 52, 28, top_repo_langs)}
+  <g class="fade-in">{lang_legend_svg(24, 424, top_repo_langs)}</g>
+  <g class="spin-in">{donut_svg(300, 464, 52, 28, top_repo_langs)}</g>
 
   <!-- Panel 5: Top Languages by Commit -->
   <rect x="406.5" y="364.5" width="393" height="174" rx="10" fill="#0d1117" stroke="#30363d"/>
   <text x="432" y="395" class="panel-title">Top Languages by Commit</text>
-  {lang_legend_svg(432, 424, top_commit_langs)}
-  {donut_svg(706, 464, 52, 28, top_commit_langs)}
+  <g class="fade-in">{lang_legend_svg(432, 424, top_commit_langs)}</g>
+  <g class="spin-in">{donut_svg(706, 464, 52, 28, top_commit_langs)}</g>
 </svg>
 """
 

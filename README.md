@@ -64,7 +64,7 @@
 <h3 align="center">GitHub Analytics</h3>
 
 <div data-importer="stats" align="center">
-  <img src="./assets/analytics.svg?v=4" width="100%" alt="GitHub Analytics" />
+  <img src="./assets/analytics.svg?v=5" width="100%" alt="GitHub Analytics" />
 </div>
 
 ---
