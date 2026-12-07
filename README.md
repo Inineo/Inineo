@@ -41,10 +41,10 @@
 
 <div data-importer="socials" align="center">
   <a href="https://www.linkedin.com/public-profile/settings/?trk=d_flagship3_profile_self_view_public_profile&lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base%3B9Vu1%2BEULTOu1m8TsxuNJ9Q%3D%3D" target="_blank">
-    <img src="https://img.shields.io/static/v1?message=LinkedIn&logo=linkedin&label=&color=161B22&logoColor=58A6FF&labelColor=&style=for-the-badge" height="25" alt="linkedin logo"  />
+    <img src="https://custom-icon-badges.demolab.com/badge/LinkedIn-161B22?style=for-the-badge&logo=linkedin&logoColor=58A6FF" height="25" alt="linkedin logo"  />
   </a>
   <a href="https://devnero.itch.io/" target="_blank">
-    <img src="https://img.shields.io/static/v1?message=itch.io&logo=itch&label=&color=161B22&logoColor=58A6FF&labelColor=&style=for-the-badge" height="25" alt="itch logo"  />
+    <img src="https://img.shields.io/static/v1?message=itch.io&logo=itchdotio&label=&color=161B22&logoColor=58A6FF&labelColor=&style=for-the-badge" height="25" alt="itch logo"  />
   </a>
   <a href="https://www.instagram.com/inineo_?stkn=YXlhaDYwbjAwdHhv&utm_source=qr" target="_blank">
     <img src="https://img.shields.io/static/v1?message=Instagram&logo=instagram&label=&color=161B22&logoColor=58A6FF&labelColor=&style=for-the-badge" height="25" alt="instagram logo"  />
