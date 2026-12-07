@@ -221,9 +221,9 @@ def build_svg(user):
     @keyframes fadeIn {{ from {{ opacity: 0; }} to {{ opacity: 1; }} }}
     @keyframes riseUp {{ from {{ transform: scaleY(0); opacity: 0.2; }} to {{ transform: scaleY(1); opacity: 1; }} }}
     @keyframes spinIn {{ from {{ transform: rotate(-120deg) scale(0.85); opacity: 0; }} to {{ transform: rotate(0deg) scale(1); opacity: 1; }} }}
-    .fade-in {{ animation: fadeIn 0.7s ease-out both; }}
-    .rise {{ transform-box: fill-box; transform-origin: bottom; animation: riseUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }}
-    .spin-in {{ transform-box: fill-box; transform-origin: center; animation: spinIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }}
+    .fade-in {{ animation: fadeIn 1.4s ease-out both; }}
+    .rise {{ transform-box: fill-box; transform-origin: bottom; animation: riseUp 1.8s cubic-bezier(0.22, 1, 0.36, 1) both; }}
+    .spin-in {{ transform-box: fill-box; transform-origin: center; animation: spinIn 1.8s cubic-bezier(0.22, 1, 0.36, 1) both; }}
   </style>
   <defs>
     <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
