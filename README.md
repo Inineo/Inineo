@@ -45,8 +45,6 @@
 
 ---
 
----
-
 <h3 align="center">Connect with Me</h3>
 
 <div data-importer="socials" align="center">
@@ -60,8 +58,6 @@
     <img src="https://img.shields.io/static/v1?message=Instagram&logo=instagram&label=&color=161B22&logoColor=58A6FF&labelColor=&style=for-the-badge" height="25" alt="instagram logo"  />
   </a>
 </div>
-
----
 
 ---
 
