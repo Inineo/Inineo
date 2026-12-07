@@ -81,6 +81,19 @@
 
 ---
 
+<h3 align="center">Featured Projects</h3>
+
+<div align="center">
+  <a href="https://github.com/Inineo/TUYUL-Orchestra">
+    <img src="https://github-readme-stats.vercel.app/api/pin/?username=Inineo&repo=TUYUL-Orchestra&theme=github_dark&bg_color=0d1117&border_color=30363d&title_color=58a6ff" width="49%" alt="TUYUL-Orchestra" />
+  </a>
+  <a href="https://github.com/Inineo/clothing-protoype">
+    <img src="https://github-readme-stats.vercel.app/api/pin/?username=Inineo&repo=clothing-protoype&theme=github_dark&bg_color=0d1117&border_color=30363d&title_color=58a6ff" width="49%" alt="clothing-protoype" />
+  </a>
+</div>
+
+---
+
 <h3 align="center">Tech Stack</h3>
 
 <picture data-importer="pacman">
