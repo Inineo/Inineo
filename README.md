@@ -43,8 +43,6 @@
 
 ---
 
-<h3 align="center">Tech Stack</h3>
-
 ---
 
 <h3 align="center">Connect with Me</h3>
@@ -62,8 +60,6 @@
 </div>
 
 ---
-
-<h3 align="center">Tech Stack</h3>
 
 ---
 
@@ -94,8 +90,6 @@
 
 ---
 
-<h3 align="center">Tech Stack</h3>
-
 <picture data-importer="pacman">
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Inineo/Inineo/pacman-output/breakout-contribution-graph-dark.svg?game=breakout">
   <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/Inineo/Inineo/pacman-output/breakout-contribution-graph.svg?game=breakout">
@@ -103,5 +97,3 @@
 </picture>
 
 ---
-
-<h3 align="center">Tech Stack</h3>
