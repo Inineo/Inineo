@@ -44,7 +44,7 @@
     <img src="https://custom-icon-badges.demolab.com/badge/LinkedIn-161B22?style=for-the-badge&logo=linkedin&logoColor=58A6FF" height="25" alt="linkedin logo"  />
   </a>
   <a href="https://devnero.itch.io/" target="_blank">
-    <img src="https://img.shields.io/badge/itch.io-161B22?style=for-the-badge&logo=itchdotio&logoColor=58A6FF" height="25" alt="itch logo"  />
+    <img src="https://custom-icon-badges.demolab.com/badge/itch.io-161B22?style=for-the-badge&logo=gamepad&logoColor=58A6FF" height="25" alt="itch logo"  />
   </a>
   <a href="https://www.instagram.com/inineo_?stkn=YXlhaDYwbjAwdHhv&utm_source=qr" target="_blank">
     <img src="https://img.shields.io/static/v1?message=Instagram&logo=instagram&label=&color=161B22&logoColor=58A6FF&labelColor=&style=for-the-badge" height="25" alt="instagram logo"  />
@@ -58,11 +58,11 @@
 <div data-importer="stats" align="center">
   <img src="./profile-summary-card-output/github_dark/0-profile-details.svg" width="100%" alt="profile details" />
   <br />
-  <img src="./profile-summary-card-output/github_dark/1-repos-per-language.svg" width="49%" alt="repos per language" />
-  <img src="./profile-summary-card-output/github_dark/2-most-commit-language.svg" width="49%" alt="most commit language" />
+  <img src="./profile-summary-card-output/github_dark/1-repos-per-language.svg" width="49.5%" alt="repos per language" />
+  <img src="./profile-summary-card-output/github_dark/2-most-commit-language.svg" width="49.5%" alt="most commit language" />
   <br />
-  <img src="./profile-summary-card-output/github_dark/3-stats.svg" width="49%" alt="stats" />
-  <img src="./profile-summary-card-output/github_dark/4-productive-time.svg" width="49%" alt="productive time" />
+  <img src="./profile-summary-card-output/github_dark/3-stats.svg" width="49.5%" alt="stats" />
+  <img src="./profile-summary-card-output/github_dark/4-productive-time.svg" width="49.5%" alt="productive time" />
 </div>
 
 ###
