@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/background.webp" width="320" alt="profile banner" />
+  <img src="./assets/1280b079-74b5-4be6-84b7-82aaafe870d1.png" width="100%" alt="profile banner" />
 </p>
 
 <h1 data-importer="text" align="center">Hey 👋What's Up?</h1>
