@@ -43,9 +43,16 @@
 
 ###
 
+<h3 align="center">GitHub Analytics</h3>
+
 <div data-importer="stats" align="center">
-  <img src="https://raw.githubusercontent.com/Inineo/Inineo/stats-output/stats.svg" height="150" alt="stats graph"  />
-  <img src="https://raw.githubusercontent.com/Inineo/Inineo/languages-output/languages.svg" height="156" alt="languages graph"  />
+  <img src="./profile-summary-card-output/tokyonight/0-profile-details.svg" alt="profile details" />
+  <br />
+  <img src="./profile-summary-card-output/tokyonight/1-repos-per-language.svg" alt="repos per language" />
+  <img src="./profile-summary-card-output/tokyonight/2-most-commit-language.svg" alt="most commit language" />
+  <br />
+  <img src="./profile-summary-card-output/tokyonight/3-stats.svg" alt="stats" />
+  <img src="./profile-summary-card-output/tokyonight/4-productive-time.svg" alt="productive time" />
 </div>
 
 ###
