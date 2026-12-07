@@ -2,14 +2,20 @@
   <img src="./assets/1280b079-74b5-4be6-84b7-82aaafe870d1.png" width="100%" alt="profile banner" />
 </p>
 
-<h1 data-importer="text" align="center">Hey 👋What's Up?</h1>
+<h1 data-importer="text" align="center">Hey 👋 What's Up?</h1>
+
+<p align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=18&pause=1000&color=58A6FF&center=true&vCenter=true&width=500&lines=Full-Stack+Developer;AI+Engineer;System+Analyst" alt="Typing SVG" />
+</p>
 
 <div align="center">
   <p>I'm a Full-Stack Developer, AI Engineer, and System Analyst passionate about building innovative digital solutions. I enjoy developing modern web applications, integrating AI technologies, and designing efficient system architectures.</p>
   <p>I’m interested in exploring emerging technologies, building intelligent applications, and transforming complex ideas into practical, scalable solutions. Always learning, experimenting, and evolving through hands-on projects and continuous exploration.</p>
 </div>
 
-###
+---
+
+<h3 align="center">Tech Stack</h3>
 
 <div data-importer="techs" align="center">
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg" height="42" alt="nextjs logo"  />
@@ -35,7 +41,11 @@
   <img src="https://cdn.simpleicons.org/googlegemini" height="42" alt="gemini logo"  />
 </div>
 
-###
+---
+
+<h3 align="center">Tech Stack</h3>
+
+---
 
 <h3 align="center">Connect with Me</h3>
 
@@ -51,7 +61,11 @@
   </a>
 </div>
 
-###
+---
+
+<h3 align="center">Tech Stack</h3>
+
+---
 
 <h3 align="center">GitHub Analytics</h3>
 
@@ -65,7 +79,9 @@
   <img src="./profile-summary-card-output/github_dark/4-productive-time.svg" width="49.5%" alt="productive time" />
 </div>
 
-###
+---
+
+<h3 align="center">Tech Stack</h3>
 
 <picture data-importer="pacman">
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Inineo/Inineo/pacman-output/breakout-contribution-graph-dark.svg?game=breakout">
@@ -73,4 +89,6 @@
   <img alt="pacman contribution graph" src="https://raw.githubusercontent.com/Inineo/Inineo/pacman-output/breakout-contribution-graph.svg?game=breakout">
 </picture>
 
-###
+---
+
+<h3 align="center">Tech Stack</h3>
