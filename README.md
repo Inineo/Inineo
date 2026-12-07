@@ -95,7 +95,7 @@
 <h3 align="center">Activity Log & Streak</h3>
 
 <div align="center">
-  <img src="https://streak-stats.demolab.com/?user=Inineo&background=0d1117&border=30363d&ring=58a6ff&fire=58a6ff&currStreakLabel=58a6ff&sideLabels=c9d1d9&currStreakNum=ffffff&sideNums=ffffff&dates=8b949e" alt="GitHub Streak" />
+  <img src="https://streak-stats.demolab.com/?user=Inineo&hide_border=true&background=00000000&ring=58a6ff&fire=58a6ff&currStreakLabel=58a6ff&sideLabels=c9d1d9&currStreakNum=ffffff&sideNums=ffffff&dates=8b949e" alt="GitHub Streak" />
   <br />
   <picture data-importer="pacman">
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Inineo/Inineo/pacman-output/breakout-contribution-graph-dark.svg?game=breakout">
